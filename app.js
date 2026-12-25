@@ -12,7 +12,7 @@
     return `<div class="notice"><strong>雲端測試版重要提醒</strong>本版本可連接 Supabase 雲端資料庫，但在院方完成個資、資安、權限與備份審查前，請先使用虛構資料。GitHub Pages 網站程式碼公開可見；病人資料只應儲存在設有 RLS 的 Supabase 資料庫。不要將 service role key 或資料庫密碼放入 GitHub。</div>`;
   }
   function header(){return `<header class="topbar"><div class="brand"><div class="brandmark">✋</div><div><h1>GRASP 居家上肢復健</h1><p>練習手冊與每日完成追蹤・雲端版</p></div></div><span class="badge">Supabase 雲端資料庫</span></header>`;}
-  function flash(){const credential=state.credentials?`<div class="notice-success" role="status"><strong>請立即抄錄病人登入資料（只顯示這一次）</strong><div>登入序號：<b>${esc(state.credentials.serial)}</b></div><div>初始 PIN：<b>${esc(state.credentials.pin)}</b></div><button class="btn btn-secondary btn-sm" data-action="clear-credentials" style="margin-top:8px">已完成抄錄／關閉</button></div>`:'';return credential+(state.message?`<div class="notice-success" role="status">${esc(state.message)}</div>`:state.error?`<div class="notice-error" role="alert">${esc(state.error)}</div>`:'');}
+  function flash(){const credential=state.credentials?`<div class="notice-success" role="status"><strong>請立即抄錄登入資料</strong><div>個案編號：<b>${esc(state.credentials.serial)}</b></div><div>登入密碼：<b>${esc(state.credentials.password)}</b></div><p class="tiny">密碼只在建立／重設後暫時顯示；請抄錄後關閉。</p><button class="btn btn-secondary btn-sm" data-action="clear-credentials" style="margin-top:8px">已完成抄錄／關閉</button></div>`:'';return credential+(state.message?`<div class="notice-success" role="status">${esc(state.message)}</div>`:state.error?`<div class="notice-error" role="alert">${esc(state.error)}</div>`:'');}
   function setMessage(m){state.message=m;state.error='';render();setTimeout(()=>{if(state.message===m){state.message='';render();}},3500);}
   function setError(e){state.error=String(e?.message||e||'發生未知錯誤');state.message='';render();}
   function busy(text='正在讀取雲端資料…'){root.innerHTML=`${header()}<main class="card loading-panel">${esc(text)}</main>`;}
@@ -28,7 +28,7 @@
   }
 
   function loginView(){
-    return `<div class="wrap">${header()}${notice()}<div class="login-layout"><section class="welcome"><div class="eyebrow">HOME REHABILITATION · CLOUD VERSION</div><h2>每天一小步，<br>陪伴復健更有方向。</h2><p>治療師設定個別化方案，病人與家屬在家中查看任務並簡單回報。不同裝置登入同一帳號後，讀取同一份雲端資料。</p><div class="feature"><span class="tick">✓</span><div><b>個人化復健活動</b><span class="small muted">GRASP 活動與額外居家活動分開管理</span></div></div><div class="feature"><span class="tick">✓</span><div><b>每日任務自動延續</b><span class="small muted">不必每天重新由治療師設定</span></div></div><div class="feature"><span class="tick">✓</span><div><b>跨裝置雲端同步</b><span class="small muted">病人回報後，治療師可在其他裝置查看</span></div></div></section><section class="card"><h2>登入系統</h2><p class="small muted">病人使用治療師核發的序號與 PIN；治療師使用院方建立的電子郵件帳號。</p><div class="role-switch"><button data-action="login-mode" data-mode="patient" class="${state.loginMode==='patient'?'active':''}">病人／家屬</button><button data-action="login-mode" data-mode="therapist" class="${state.loginMode==='therapist'?'active':''}">治療師</button></div><form id="login-form">${state.loginMode==='patient'?`<div class="field"><label for="serial">病人登入序號</label><input id="serial" name="serial" maxlength="24" autocomplete="username" placeholder="例如：GR-X7K92P4" required></div><div class="field"><label for="pin">初始密碼／PIN</label><input id="pin" name="pin" type="password" autocomplete="current-password" minlength="8" inputmode="numeric" placeholder="輸入治療師核發的 PIN" required><div class="hint">正式版建議使用至少 8 碼隨機 PIN；遺失時由治療師重新核發。</div></div>`:`<div class="field"><label for="therapist-email">治療師電子郵件</label><input id="therapist-email" name="email" type="email" autocomplete="username" required></div><div class="field"><label for="therapist-password">密碼</label><input id="therapist-password" name="password" type="password" autocomplete="current-password" required></div>`}<button class="btn btn-primary btn-full" type="submit">登入</button></form>${flash()}<p class="tiny muted">此網站不提供公開註冊。治療師帳號由系統管理者預先建立；病人帳號由登入後的治療師管理端核發。</p></section></div><div class="footer">此系統提供居家復健活動指引與執行紀錄，不取代臨床評估或治療師指示。</div></div>`;
+    return `<div class="wrap">${header()}${notice()}<div class="login-layout"><section class="welcome"><div class="eyebrow">HOME REHABILITATION · CLOUD VERSION</div><h2>每天一小步，<br>陪伴復健更有方向。</h2><p>治療師設定個別化方案，病人與家屬在家中查看任務並簡單回報。不同裝置登入同一帳號後，讀取同一份雲端資料。</p><div class="feature"><span class="tick">✓</span><div><b>個人化復健活動</b><span class="small muted">GRASP 活動與額外居家活動分開管理</span></div></div><div class="feature"><span class="tick">✓</span><div><b>每日任務自動延續</b><span class="small muted">不必每天重新由治療師設定</span></div></div><div class="feature"><span class="tick">✓</span><div><b>跨裝置雲端同步</b><span class="small muted">病人回報後，治療師可在其他裝置查看</span></div></div></section><section class="card"><h2>登入系統</h2><p class="small muted">治療師可自行設定個案編號與登入密碼，抄寫交給病人；治療師使用工作電子郵件登入。</p><div class="role-switch"><button data-action="login-mode" data-mode="patient" class="${state.loginMode==='patient'?'active':''}">病人／家屬</button><button data-action="login-mode" data-mode="therapist" class="${state.loginMode==='therapist'?'active':''}">治療師</button></div><form id="login-form">${state.loginMode==='patient'?`<div class="field"><label for="serial">個案編號／帳號</label><input id="serial" name="serial" maxlength="24" autocomplete="username" placeholder="例如：GR001 或 PT_001" required></div><div class="field"><label for="patient-password">登入密碼</label><input id="patient-password" name="password" type="password" autocomplete="current-password" minlength="6" maxlength="64" placeholder="輸入治療師提供的密碼" required><div class="hint">為方便抄寫，試辦版允許治療師設定至少 6 個字元的密碼；避免使用生日等容易猜到的內容。</div></div>`:`<div class="field"><label for="therapist-email">治療師電子郵件</label><input id="therapist-email" name="email" type="email" autocomplete="username" required></div><div class="field"><label for="therapist-password">密碼</label><input id="therapist-password" name="password" type="password" autocomplete="current-password" required></div>`}<button class="btn btn-primary btn-full" type="submit">登入</button></form>${flash()}<p class="tiny muted">此網站不提供公開註冊。治療師帳號由系統管理者預先建立；病人帳號由治療師在管理端自行設定編號與密碼。</p></section></div><div class="footer">此系統提供居家復健活動指引與執行紀錄，不取代臨床評估或治療師指示。</div></div>`;
   }
 
   async function enterApp(){
@@ -137,12 +137,12 @@
 
   function patientManagement(){
     const p=state.patient;
-    if(!p)return `${pagehead('個案與方案','請先建立個案。')}<section class="card"><h3>新增病人帳號</h3><form id="create-patient-form"><div class="field"><label>個案顯示名稱／代碼</label><input name="display_name" required placeholder="可使用院內代碼或化名"></div><button class="btn btn-primary" type="submit">建立帳號並產生登入序號與 PIN</button></form></section><section class="card" style="margin-top:14px"><h3>目前個案</h3><div class="empty">尚無個案。</div></section>`;
+    if(!p)return `${pagehead('個案與方案','請先建立個案。')}<section class="card"><h3>新增病人帳號</h3><form id="create-patient-form"><div class="field"><label>個案編號／登入帳號</label><input name="account_code" required minlength="3" maxlength="24" pattern="[A-Za-z0-9][A-Za-z0-9_-]{2,23}" placeholder="例如：GR001 或 PT_001"></div><div class="field"><label>自行設定登入密碼</label><input name="password" type="password" required minlength="6" maxlength="64" autocomplete="new-password" placeholder="至少 6 個字元"></div><div class="field"><label>再次輸入登入密碼</label><input name="password_confirm" type="password" required minlength="6" maxlength="64" autocomplete="new-password" placeholder="再次確認密碼"></div><button class="btn btn-primary" type="submit">建立病人帳號</button><p class="tiny muted">編號限英文字母、數字、底線及連字號；密碼不會儲存在病人資料表。</p></form></section><section class="card" style="margin-top:14px"><h3>目前個案</h3><div class="empty">尚無個案。</div></section>`;
     const items=new Map(state.planItems.map(x=>[`${x.kind}:${x.activity_id}`,x]));
     const renderItems=(arr,kind)=>arr.map(a=>{const key=`${kind}:${a.id}`,x=items.get(key);return `<div class="activity-item"><input type="checkbox" name="plan_item" value="${esc(key)}" id="item_${esc(kind)}_${esc(a.id)}" ${x?'checked':''}><div><label for="item_${esc(kind)}_${esc(a.id)}"><b>${esc(a.name)}</b></label>${kind==='grasp'?`<div class="tiny muted">GRASP 第 ${a.section} 部分</div>`:`<div class="tiny muted">${esc(a.category||'額外居家活動')}</div>`}<div class="dose-row"><label>次數<input type="number" min="1" step="1" name="reps_${esc(key)}" value="${x?.repetitions??''}" placeholder="次數"></label><label>組數<input type="number" min="1" step="1" name="sets_${esc(key)}" value="${x?.sets??''}" placeholder="組數"></label></div><div class="note-row"><label>備註<input name="note_${esc(key)}" value="${esc(x?.note||'')}" placeholder="例如：注意姿勢、不適即停止"></label></div></div></div>`;}).join('');
     const groups=[1,2,3,4,5].map(n=>`<details class="activity-group" ${n===1?'open':''}><summary>GRASP 第 ${n} 部分（${state.catalog.filter(a=>a.section===n).length} 項）</summary>${renderItems(state.catalog.filter(a=>a.section===n),'grasp')||'<p class="small muted" style="padding:0 14px">尚無活動。</p>'}</details>`).join('');
     const extraGroups=[...new Set(state.extraCatalog.map(x=>x.category||'額外居家活動'))].map(cat=>`<details class="activity-group"><summary>${esc(cat)}</summary>${renderItems(state.extraCatalog.filter(x=>(x.category||'額外居家活動')===cat),'extra')}</details>`).join('');
-    return `${pagehead('個案與方案設定','選取個案、設定評估與活動。已建立的每日任務會保留快照；新方案從下一個尚未建立任務的日期起套用。',patientSelect())}<section class="card" style="margin-bottom:14px"><h3>新增病人帳號</h3><form id="create-patient-form"><div class="form-grid"><div class="field"><label>個案顯示名稱／院內代碼</label><input name="display_name" required maxlength="80" placeholder="建議使用院內核准代碼或化名"></div><div class="field" style="align-self:end"><button class="btn btn-primary" type="submit">建立帳號並產生登入序號與 PIN</button></div></div><p class="tiny muted">PIN 僅於建立／重設當下顯示一次，不會儲存在病人資料表。</p></form></section><div class="grid2"><section class="card"><h3>個案評估及分級</h3><form id="assessment-form"><div class="field"><label>GRASP Level</label><select name="grasp_level"><option value="">尚未設定</option>${[1,2,3].map(n=>`<option value="${n}" ${String(p.grasp_level||'')===String(n)?'selected':''}>Level ${n}</option>`).join('')}</select></div><div class="field"><label>Brunnstrom stage</label><input name="brunnstrom_stage" value="${esc(p.brunnstrom_stage||'')}" placeholder="由治療師填寫"></div><div class="field"><label>其他評估（參考個案 ADL）</label><textarea name="other_assessment" placeholder="進食、穿衣、個人清潔、如廁、移位、家務參與等">${esc(p.other_assessment||'')}</textarea></div><div class="field"><label>個別安全注意事項</label><textarea name="safety_notes">${esc(p.safety_notes||'')}</textarea></div><div class="field"><label>方案名稱</label><input name="plan_name" value="${esc(p.plan_name||'個別化居家方案')}"></div><button class="btn btn-primary" type="submit">儲存評估資料</button></form></section><section class="card"><h3>個案登入資訊</h3><div class="readonly"><div class="label">病人登入序號</div><div class="value"><b>${esc(p.account_code)}</b></div></div><p class="small muted">PIN 不會顯示或儲存在此頁。若病人忘記 PIN，請使用下方按鈕重新核發。</p><button class="btn btn-secondary" data-action="reset-pin" data-patient="${p.id}">重新核發病人 PIN</button><div class="subsection"><div class="label">個案識別</div><b>${esc(p.display_name)}</b></div></section></div><section class="card" style="margin-top:14px"><div class="pagehead"><div><h3>設定個案活動</h3><p>勾選需執行的活動，填入次數、組數及備註；兩欄次數與組數請同時填寫或同時留白。</p></div></div><form id="plan-form"><div class="subsection"><h3>GRASP 34 項活動資料庫</h3>${groups}</div><div class="subsection"><h3>額外居家活動資料庫</h3>${extraGroups||'<div class="empty">尚未建立額外活動，請先到「額外活動資料庫」新增。</div>'}</div><div class="toolbar" style="margin-top:16px"><button class="btn btn-primary" type="submit">儲存目前方案</button><button class="btn btn-secondary" type="button" data-action="save-template-current">一鍵將目前方案加入範本</button></div></form></section>`;
+    return `${pagehead('個案與方案設定','選取個案、設定評估與活動。已建立的每日任務會保留快照；新方案從下一個尚未建立任務的日期起套用。',patientSelect())}<section class="card" style="margin-bottom:14px"><h3>新增病人帳號</h3><form id="create-patient-form"><div class="form-grid"><div class="field"><label>個案編號／登入帳號</label><input name="account_code" required minlength="3" maxlength="24" pattern="[A-Za-z0-9][A-Za-z0-9_-]{2,23}" placeholder="例如：GR001 或 PT_001"></div><div class="field"><label>自行設定登入密碼</label><input name="password" type="password" required minlength="6" maxlength="64" autocomplete="new-password" placeholder="至少 6 個字元"></div><div class="field"><label>再次輸入登入密碼</label><input name="password_confirm" type="password" required minlength="6" maxlength="64" autocomplete="new-password" placeholder="再次確認密碼"></div><div class="field" style="align-self:end"><button class="btn btn-primary" type="submit">建立病人帳號</button></div></div><p class="tiny muted">同一編號不能重複使用。密碼由 Supabase Auth 保管，網站資料表不儲存明文密碼。</p></form></section><div class="grid2"><section class="card"><h3>個案評估及分級</h3><form id="assessment-form"><div class="field"><label>GRASP Level</label><select name="grasp_level"><option value="">尚未設定</option>${[1,2,3].map(n=>`<option value="${n}" ${String(p.grasp_level||'')===String(n)?'selected':''}>Level ${n}</option>`).join('')}</select></div><div class="field"><label>Brunnstrom stage</label><input name="brunnstrom_stage" value="${esc(p.brunnstrom_stage||'')}" placeholder="由治療師填寫"></div><div class="field"><label>其他評估（參考個案 ADL）</label><textarea name="other_assessment" placeholder="進食、穿衣、個人清潔、如廁、移位、家務參與等">${esc(p.other_assessment||'')}</textarea></div><div class="field"><label>個別安全注意事項</label><textarea name="safety_notes">${esc(p.safety_notes||'')}</textarea></div><div class="field"><label>方案名稱</label><input name="plan_name" value="${esc(p.plan_name||'個別化居家方案')}"></div><button class="btn btn-primary" type="submit">儲存評估資料</button></form></section><section class="card"><h3>個案登入資訊</h3><div class="readonly"><div class="label">個案編號／登入帳號</div><div class="value"><b>${esc(p.account_code)}</b></div></div><p class="small muted">密碼不會在此讀回；若病人忘記，請在下方設定新密碼並重新抄寫給病人。</p><form id="reset-password-form"><input type="hidden" name="patient_id" value="${p.id}"><div class="field"><label>設定新登入密碼</label><input name="password" type="password" required minlength="6" maxlength="64" autocomplete="new-password" placeholder="至少 6 個字元"></div><div class="field"><label>再次輸入新密碼</label><input name="password_confirm" type="password" required minlength="6" maxlength="64" autocomplete="new-password" placeholder="再次確認密碼"></div><button class="btn btn-secondary" type="submit">儲存新密碼</button></form><div class="subsection"><div class="label">個案識別</div><b>${esc(p.display_name)}</b></div></section></div><section class="card" style="margin-top:14px"><div class="pagehead"><div><h3>設定個案活動</h3><p>勾選需執行的活動，填入次數、組數及備註；兩欄次數與組數請同時填寫或同時留白。</p></div></div><form id="plan-form"><div class="subsection"><h3>GRASP 34 項活動資料庫</h3>${groups}</div><div class="subsection"><h3>額外居家活動資料庫</h3>${extraGroups||'<div class="empty">尚未建立額外活動，請先到「額外活動資料庫」新增。</div>'}</div><div class="toolbar" style="margin-top:16px"><button class="btn btn-primary" type="submit">儲存目前方案</button><button class="btn btn-secondary" type="button" data-action="save-template-current">一鍵將目前方案加入範本</button></div></form></section>`;
   }
 
   function templatesPage(){
@@ -182,30 +182,39 @@
     const data=new FormData(form);state.error='';state.message='';busy('正在登入…');
     let res;
     if(state.loginMode==='patient'){
-      const serial=String(data.get('serial')||'').trim().toUpperCase();const pin=String(data.get('pin')||'');
-      if(!/^GR-[A-Z0-9]{6,12}$/.test(serial)){state.error='登入序號格式不正確，請確認治療師提供的序號。';render();return;}
+      const serial=String(data.get('serial')||'').trim().toUpperCase();const password=String(data.get('password')||'');
+      if(!/^[A-Z0-9][A-Z0-9_-]{2,23}$/.test(serial)){state.error='個案編號需為 3–24 個英文字母、數字、底線或連字號，且第一個字元須為英文字母或數字。';render();return;}
+      if(password.length<6){state.error='登入密碼至少需要 6 個字元。';render();return;}
       const email=`${serial.toLowerCase()}@patient.grasp.invalid`;
-      res=await state.client.auth.signInWithPassword({email,password:pin});
+      res=await state.client.auth.signInWithPassword({email,password});
     }else res=await state.client.auth.signInWithPassword({email:String(data.get('email')||'').trim(),password:String(data.get('password')||'')});
-    if(res.error){state.error='登入失敗，請確認帳號與密碼，或聯絡治療師。';render();return;}
+    if(res.error){state.error='登入失敗，請確認個案編號與密碼，或聯絡治療師。';render();return;}
     state.user=res.data.user;await enterApp();
   }
 
   async function createPatient(form){
-    const display_name=String(new FormData(form).get('display_name')||'').trim();if(!display_name)throw new Error('請填寫個案顯示名稱或院內代碼。');
-    const {data,error}=await state.client.functions.invoke('patient-admin',{body:{action:'create_patient',display_name}});
-    if(error)throw error;
+    const d=new FormData(form),account_code=String(d.get('account_code')||'').trim().toUpperCase(),password=String(d.get('password')||''),passwordConfirm=String(d.get('password_confirm')||'');
+    if(!/^[A-Z0-9][A-Z0-9_-]{2,23}$/.test(account_code))throw new Error('個案編號需為 3–24 個英文字母、數字、底線或連字號，且第一個字元須為英文字母或數字。');
+    if(password.length<6||password.length>64)throw new Error('登入密碼長度需為 6–64 個字元。');
+    if(password!==passwordConfirm)throw new Error('兩次輸入的登入密碼不一致。');
+    const {data,error}=await state.client.functions.invoke('patient-admin',{body:{action:'create_patient',account_code,password}});
+    if(error){let msg='建立病人帳號失敗，請確認編號是否已使用及密碼設定。';try{const context=error.context;if(context&&typeof context.json==='function'){const body=await context.json();if(body?.error)msg=body.error;}}catch{}throw new Error(msg);}
     state.selectedPatientId=data.patient_id;
     await loadTherapist();
-    state.credentials={serial:data.account_code,pin:data.initial_pin};
-    state.message='病人帳號已建立。請先抄錄登入資料，再交付病人。';
+    state.credentials={serial:data.account_code,password};
+    state.message='病人帳號已建立。請將編號與密碼抄寫交給病人。';
     state.error='';render();
   }
-  async function resetPatientPin(id){
-    if(!confirm('確定要重新核發此病人的 PIN？舊 PIN 將立即失效。'))return;
-    const {data,error}=await state.client.functions.invoke('patient-admin',{body:{action:'reset_pin',patient_id:id}});
-    if(error)throw error;
-    state.credentials={serial:data.account_code,pin:data.initial_pin};state.message='PIN 已重新核發，舊 PIN 已失效。請先抄錄新 PIN，再交付病人。';state.error='';render();
+
+  async function setPatientPassword(form){
+    const d=new FormData(form),patient_id=String(d.get('patient_id')||''),password=String(d.get('password')||''),passwordConfirm=String(d.get('password_confirm')||'');
+    if(!patient_id)throw new Error('找不到個案編號。');
+    if(password.length<6||password.length>64)throw new Error('登入密碼長度需為 6–64 個字元。');
+    if(password!==passwordConfirm)throw new Error('兩次輸入的新密碼不一致。');
+    if(!confirm('確定設定此個案的新登入密碼？舊密碼會立即失效。'))return;
+    const {data,error}=await state.client.functions.invoke('patient-admin',{body:{action:'set_password',patient_id,password}});
+    if(error){let msg='設定密碼失敗，請稍後再試。';try{const context=error.context;if(context&&typeof context.json==='function'){const body=await context.json();if(body?.error)msg=body.error;}}catch{}throw new Error(msg);}
+    state.credentials={serial:data.account_code,password};state.message='新密碼已設定，請立即抄寫並交給病人。';state.error='';render();
   }
 
   async function saveAssessment(form){
@@ -291,6 +300,7 @@
     try{
       if(f.id==='login-form'){await handleLogin(f);return;}
       if(f.id==='create-patient-form'){await createPatient(f);return;}
+      if(f.id==='reset-password-form'){await setPatientPassword(f);return;}
       if(f.id==='assessment-form'){await saveAssessment(f);return;}
       if(f.id==='plan-form'){await savePlan(f);return;}
       if(f.id==='template-create-form'){await createTemplate(f);return;}
@@ -305,10 +315,10 @@
     try{
       const action=b.dataset.action;
       if(action==='login-mode'){state.loginMode=b.dataset.mode;state.error='';state.message='';render();}
-      else if(action==='clear-credentials'){state.credentials=null;state.message='登入資料已關閉；如遺失，請重新核發 PIN。';render();}
+      else if(action==='clear-credentials'){state.credentials=null;state.message='登入資料已關閉；如遺失，請由治療師設定新密碼。';render();}
       else if(action==='logout'){state.credentials=null;if(state.channel)await state.client.removeChannel(state.channel);state.channel=null;await state.client.auth.signOut();Object.assign(state,{user:null,profile:null,role:null,patient:null,patients:[],selectedPatientId:null,planItems:[],dailyTasks:[],error:'',message:''});render();}
       else if(action==='nav'){if(state.role==='therapist'){state.view=b.dataset.view;if(state.view==='records')await loadTherapistRecords(false);}else state.patientView=b.dataset.view;render();}
-      else if(action==='reset-pin'){await resetPatientPin(b.dataset.patient);}
+      
       else if(action==='save-template-current'){await savePlanAsTemplateFromForm();}
       else if(action==='select-template'){state.selectedTemplateId=b.dataset.id;render();}
       else if(action==='apply-template'){await applyTemplate(b.dataset.id);}
