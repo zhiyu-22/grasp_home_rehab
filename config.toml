@@ -1,3 +1,0 @@
-[functions.patient-admin]
-# This function requires an authenticated user. It also checks that caller is an active therapist.
-verify_jwt = true
